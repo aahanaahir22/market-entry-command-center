@@ -8,6 +8,12 @@
 
 An international market-entry study built around a proposed FreeZone B2B procurement SaaS offering. It compares UK, UAE and Singapore, connects public evidence to a 36-month commercial model and demonstrates the commercial decisions required before expansion.
 
+## Version 3.0 — Go Global
+
+- Editorial semi-dark visual system with route-specific accents, cinematic destination cards, animated globe orbit and responsive mission-card grid.
+- Pointer-responsive cards, staggered headline motion, route transitions and keyboard-accessible navigation; respects reduced-motion preferences.
+- Existing research, models, simulations and downloads preserved without modifying commercial assumptions.
+
 ## Version 2.0
 
 - Country landing pages with credited skyline photography and a rotating Natural Earth globe.

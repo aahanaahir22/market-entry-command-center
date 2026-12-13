@@ -8,6 +8,13 @@
 
 An international market-entry study built around a proposed FreeZone B2B procurement SaaS offering. It compares UK, UAE and Singapore, connects public evidence to a 36-month commercial model and demonstrates the commercial decisions required before expansion.
 
+## Version 6.0 — Field Notes / International Strategy Atlas
+
+- A wholly new editorial identity: warm paper, deep navy, rust, muted teal and brass, with serif headlines and illustrated atlas / strategy desk.
+- Full-page route curtains cover the previous route, replace its content, then reveal the new page. Rapid navigation and reduced-motion preferences supported.
+- Re-themed analytical workspaces, geographic globe, charts, controls, boardroom, country and story views; all commercial model logic remains unchanged.
+- New original concept assets: `assets/atlas-editorial.webp` and `assets/strategy-editorial.webp` (illustrated paper atlas and tactile executive chessboard, not geographic or commercial evidence).
+
 ## Version 5.0 — The world is your next market
 
 - Cinematic full-width launchpad with original concept artwork, layered headline entrance, subtle pointer parallax and scroll reveals.

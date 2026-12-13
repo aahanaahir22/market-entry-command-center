@@ -16,3 +16,5 @@ jobs:
       - run: node test-v2.cjs
       - run: node --check expansion.js
       - run: node test-v4.cjs
+      - run: node --check experience.js
+      - run: node test-v5.cjs

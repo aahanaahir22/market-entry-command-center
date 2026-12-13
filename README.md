@@ -8,6 +8,15 @@
 
 An international market-entry study built around a proposed FreeZone B2B procurement SaaS offering. It compares UK, UAE and Singapore, connects public evidence to a 36-month commercial model and demonstrates the commercial decisions required before expansion.
 
+## Version 5.0 — The world is your next market
+
+- Cinematic full-width launchpad with original concept artwork, layered headline entrance, subtle pointer parallax and scroll reveals.
+- Responsive editorial country dossiers and a keyboard-accessible four-category workspace selector (Explore, Plan, Decide, Prove).
+- Signature War Room feature, model spotlight, interactive geographic globe and evidence/download section.
+- New visual system for the analytical workspaces, route-aware mobile navigation and reading progress.
+- Concept artwork (generated illustration, not geographic evidence): `assets/orbital-hero.webp` (glass globe with chartreuse trade trails) and `assets/strategy-chess.webp` (illuminated chess king on a dark strategy table). Existing city photography retains its attribution.
+- All existing research, simulations, formulas and downloads remain unchanged. Reduced-motion preferences are respected.
+
 ## Version 4.0 — Leadership Lab
 
 - Cinematic scroll journey through London, Dubai and Singapore, opt-in synthesized ambient tones, and launch timeline.

@@ -1,0 +1,122 @@
+[
+  {
+    "name": "SAP Ariba",
+    "segment": "Enterprise procurement",
+    "kind": "Source-to-pay suite",
+    "url": "https://www.sap.com/products/spend-management.html",
+    "strength": "Enterprise scope",
+    "pricing": "Quote/consult sales; pricing not verified"
+  },
+  {
+    "name": "Coupa",
+    "segment": "Enterprise",
+    "kind": "Spend management",
+    "url": "https://www.coupa.com/",
+    "strength": "Enterprise controls",
+    "pricing": "Pricing not verified"
+  },
+  {
+    "name": "Ivalua",
+    "segment": "Enterprise",
+    "kind": "Source-to-pay",
+    "url": "https://www.ivalua.com/",
+    "strength": "Broad sourcing coverage",
+    "pricing": "Pricing not verified"
+  },
+  {
+    "name": "JAGGAER",
+    "segment": "Enterprise",
+    "kind": "Source-to-pay",
+    "url": "https://www.jaggaer.com/",
+    "strength": "Category management",
+    "pricing": "Pricing not verified"
+  },
+  {
+    "name": "Procurify",
+    "segment": "Mid-market",
+    "kind": "Procurement and spend management",
+    "url": "https://www.procurify.com/pricing/",
+    "strength": "Spend controls",
+    "pricing": "Official pricing page; obtain quote"
+  },
+  {
+    "name": "Precoro",
+    "segment": "Mid-market",
+    "kind": "Procurement workflows",
+    "url": "https://precoro.com/pricing",
+    "strength": "Procurement workflows",
+    "pricing": "Official published tiers; amounts not verified here"
+  },
+  {
+    "name": "Alibaba.com",
+    "segment": "Marketplace",
+    "kind": "Supplier discovery and trade",
+    "url": "https://www.alibaba.com/",
+    "strength": "Supplier reach",
+    "pricing": "Fees vary; verify"
+  },
+  {
+    "name": "Tradeling",
+    "segment": "Marketplace",
+    "kind": "B2B commerce",
+    "url": "https://www.tradeling.com/",
+    "strength": "Regional trade",
+    "pricing": "Fees not verified"
+  },
+  {
+    "name": "Odoo Purchase",
+    "segment": "SMB / ERP",
+    "kind": "Purchasing and ERP",
+    "url": "https://www.odoo.com/app/purchase",
+    "strength": "Integrated ERP ecosystem",
+    "pricing": "Verify current plans"
+  },
+  {
+    "name": "Kissflow",
+    "segment": "Workflow",
+    "kind": "Workflow and procurement automation",
+    "url": "https://kissflow.com/",
+    "strength": "Configurable processes",
+    "pricing": "Pricing not verified"
+  },
+  {
+    "name": "Pipefy",
+    "segment": "Workflow",
+    "kind": "Process management",
+    "url": "https://www.pipefy.com/",
+    "strength": "Workflow flexibility",
+    "pricing": "Verify current plans"
+  },
+  {
+    "name": "Zoho Procurement",
+    "segment": "SMB / mid-market",
+    "kind": "Procurement automation",
+    "url": "https://www.zoho.com/procurement/",
+    "strength": "Business application ecosystem",
+    "pricing": "Verify current plans"
+  },
+  {
+    "name": "Tradogram",
+    "segment": "SMB / mid-market",
+    "kind": "Purchase management",
+    "url": "https://www.tradogram.com/",
+    "strength": "Lightweight purchasing",
+    "pricing": "Verify current plans"
+  },
+  {
+    "name": "ERPNext",
+    "segment": "ERP",
+    "kind": "Open-source ERP and buying",
+    "url": "https://erpnext.com/",
+    "strength": "ERP implementation flexibility",
+    "pricing": "Hosting/support costs vary"
+  },
+  {
+    "name": "Microsoft Dynamics 365",
+    "segment": "ERP",
+    "kind": "Supply chain management",
+    "url": "https://www.microsoft.com/en-us/dynamics-365/products/supply-chain-management",
+    "strength": "Enterprise ecosystem",
+    "pricing": "Verify applicable licensing"
+  }
+]

@@ -1,2 +1,62 @@
-# market-entry-command-center
-Independent international SaaS market-entry strategy, research, financial models and commercial decision simulator.
+# Market Entry Command Center — Global SaaS GTM strategy
+
+![Market Entry Command Center](banner.svg)
+
+**Live platform:** https://market-entry-command-center.vercel.app/  
+**Research and downloads:** https://market-entry-command-center.vercel.app/#library  
+**Author:** Aahana Ahir | Independent strategy research and simulation | December 2026
+
+An international market-entry study built around a proposed FreeZone B2B procurement SaaS offering. It compares UK, UAE and Singapore, connects public evidence to a 36-month commercial model and demonstrates the commercial decisions required before expansion.
+
+## Version 2.0
+
+- Country landing pages with credited skyline photography and a rotating Natural Earth globe.
+- 41-source reference register: official data, association directories, company references and commercial discovery sources; confidence and limitations included.
+- 100 named target-account candidates (40 UK, 30 UAE, 30 Singapore), shortlist and ten account plans.
+- 15 competitor-category references and battlecards.
+- Scenario-based operating model (headcount, acquisition, churn, recurring expansion, setup revenue, commissions, cost of sales, receivables, collections, cash and runway).
+- 20-round commercial leadership simulation, decision ledger and transparent rules.
+- Customer ROI calculator, sales playbook, message drafts, simulated CRM, launch tracker and genuine-feedback log.
+- 30-page global report, three country reports, seven five-page case studies, eight editable workbooks and six presentations (68 slides) with PDF versions.
+
+## Model integrity
+
+The initial scenario inputs are not actual results. In the simultaneous three-market base case the modeled month-36 ARR is approximately $3.11m, 36-month recognized revenue $3.83m and minimum cash $211k; the modeled conservative case breaches the opening $500k funding assumption. The XLSX forecast reconciles to the JavaScript forecast for these metrics. Sensitivity controls allow users to investigate the assumptions rather than infer actual traction.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Public research and account evidence] --> B[Source scope and assumptions]
+    B --> C[Shared operating model]
+    C --> D[36-month scenario forecast]
+    C --> E[Market sizing and commercial economics]
+    D --> F[Executive boardroom and assets]
+    E --> G[War Room, ROI and GTM playbook]
+    H[User-local decisions and shortlist] --> G
+```
+
+The website uses HTML/CSS/JavaScript, a canvas orthographic globe driven by Natural Earth/world-atlas 1:110m geometry and local browser state for simulation, shortlist, and feedback. No API key or account login is required.
+
+## Run locally
+
+```bash
+python3 -m http.server 8000
+# Open http://localhost:8000
+node test-v2.cjs
+```
+
+The separate `release-assets.zip` attachment in the repository contains the downloadable research files; extract it into the project root for all local report links. The live site serves individual file downloads without extraction. The source datasets and generation scripts are retained; the model is independently runnable with Node. Office builders use the prescribed artifact tool runtime; PDF generation uses ReportLab.
+
+## Evidence and known limitations
+
+- Data definitions differ between markets: UK wholesale VAT/PAYE businesses, UAE Dubai Chamber new-member wholesale/retail cohort proxy, and Singapore wholesale establishments. They cannot be treated as a standardized count of unique firms.
+- Target accounts are identified and uncontacted. Some candidate domains and employee/revenue fields remain unverified. Branch counts are not employee counts. No actual pipeline or quoted price is claimed.
+- Market scoring, pricing, acquisition, LTV, forecasts and case outcomes are assumptions. Financial models simplify revenue recognition and cash collections and exclude tax, capex, debt and other overhead.
+- Only a category-level competitor comparison is supplied; detailed current features/pricing, regulatory advice and customer interviews require validation.
+- No genuine interviews or independently observed pilot outcomes yet. The validation log is designed for real feedback only.
+- Geographic data and licensed photographs are fetched from public attributed sources; network failures fall back to a graticule. Browser QA exercised the live desktop primary interactions and downloads. Independent usability, mobile-device testing and Lighthouse measurements are pending.
+
+## Source lineage
+
+`data/evidence.json`, `data/accounts.json`, `data/competitors.json`, `data/cases.json`, `model.js`, `data/model-output.json`. Reference URLs, periods, quality and limitations travel with the evidence. The figures on the website and the saved forecast workbook use the same base assumptions.

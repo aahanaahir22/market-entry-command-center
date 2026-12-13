@@ -1,7 +1,22 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {Presentation,PresentationFile} from '@oai/artifact-tool';
-import {makeSpeakerNotesParagraphs,applyPresentationChartFont} from '/home/agent/.codex/skills/builtins/presentations/container_tools/artifact_tool_utils.mjs';
+// Presentation formatting helpers are local to make the builder portable.
+function applyPresentationChartFont(chart,{fontFamily}){
+ const styles=[chart.legend?.textStyle,chart.dataLabels?.textStyle,chart.xAxis?.textStyle,chart.yAxis?.textStyle,chart.titleTextStyle,chart.xAxis?.title?.textStyle,chart.yAxis?.title?.textStyle];
+ for(const style of styles)if(style)style.typeface=fontFamily;
+ return chart;
+}
+function makeSpeakerNotesParagraphs({cues=[],sources=[]}={}){
+ const result=[];
+ for(const [heading,items] of [['Notes',cues],['Sources',sources]]){
+  if(!items.length)continue;
+  if(result.length)result.push({runs:[]},{runs:[]});
+  result.push({runs:[{run:heading,textStyle:{bold:true}}]});
+  result.push(...items.map(text=>({bulletCharacter:'•',marginLeft:228600,indent:-114300,spaceAfter:0,runs:[{run:text}]})));
+ }
+ return result;
+}
 const root=process.argv[2],out=path.join(root,'reports'),data=JSON.parse(await fs.readFile(path.join(root,'data/model-output.json'),'utf8')),ev=JSON.parse(await fs.readFile(path.join(root,'data/evidence.json'),'utf8')),regions=data.regions,base=data.portfolio.Base.metrics,down=data.portfolio.Conservative.metrics,up=data.portfolio.Aggressive.metrics;
 const m=n=>'$'+Math.round(n).toLocaleString('en-US'),fmt=n=>n.toFixed(1),pct=n=>(n*100).toFixed(1)+'%',S=(title,statement,points,refs=[],chart=null)=>({title,statement,points,refs,chart}),C=(name,cats,vals)=>({name,cats,vals}),fsc=['Conservative','Base','Aggressive'];
 const forecastChart=C('Month 36 ARR (USD thousands)',fsc,[down.arr,base.arr,up.arr].map(x=>Math.round(x/1000)));

@@ -21,7 +21,7 @@ An international market-entry study built around a proposed FreeZone B2B procure
 - Responsive editorial country dossiers and a keyboard-accessible four-category workspace selector (Explore, Plan, Decide, Prove).
 - Signature War Room feature, model spotlight, interactive geographic globe and evidence/download section.
 - New visual system for the analytical workspaces, route-aware mobile navigation and reading progress.
-- Concept artwork (generated illustration, not geographic evidence): `assets/orbital-hero.webp` (glass globe with chartreuse trade trails) and `assets/strategy-chess.webp` (illuminated chess king on a dark strategy table). Existing city photography retains its attribution.
+- Concept artwork (illustrative, not geographic evidence): `assets/orbital-hero.webp` (glass globe with chartreuse trade trails) and `assets/strategy-chess.webp` (illuminated chess king on a dark strategy table). Existing city photography retains its attribution.
 - All existing research, simulations, formulas and downloads remain unchanged. Reduced-motion preferences are respected.
 
 ## Version 4.0 — Leadership Lab
@@ -31,7 +31,7 @@ An international market-entry study built around a proposed FreeZone B2B procure
 - Five two-round negotiation exercises with transparent illustrative contribution economics.
 - Market Pulse requests World Bank annual GDP, growth, inflation, imports and exports and Frankfurter blended FX; observation dates shown, failed requests never replaced by invented values. Policy watch is dated, not a live news feed.
 - Territory studio with 100 identified/uncontacted candidates, hub-level geography, owner workloads, capacity, ARR targets and CSV exports.
-- Deterministic research analyst performs evidence lookup and recalculates the existing model. No LLM API or external model; uncertainty and abstention explicit.
+- Deterministic research analyst performs evidence lookup and recalculates the existing model. Uncertainty and unsupported questions are explicitly disclosed.
 - Validation lab stores user-entered feedback locally, with consent acknowledgment and export. No real interviews or independent usability tests are claimed.
 - Run `node test-v4.cjs` and `python reconcile_v4.py` (requires openpyxl). Cached workbook summary comparison verifies seven base metrics, not independent financial validation. The original simulation and evidence limitations remain.
 

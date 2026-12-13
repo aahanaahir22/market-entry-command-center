@@ -14,3 +14,5 @@ jobs:
           node-version: '22'
       - run: node --check studio.js
       - run: node test-v2.cjs
+      - run: node --check expansion.js
+      - run: node test-v4.cjs

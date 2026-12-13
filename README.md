@@ -8,6 +8,17 @@
 
 An international market-entry study built around a proposed FreeZone B2B procurement SaaS offering. It compares UK, UAE and Singapore, connects public evidence to a 36-month commercial model and demonstrates the commercial decisions required before expansion.
 
+## Version 4.0 — Leadership Lab
+
+- Cinematic scroll journey through London, Dubai and Singapore, opt-in synthesized ambient tones, and launch timeline.
+- Four-person simulated board hearing with explicit 0–3 scoring per stakeholder; conditional approval requires 10/12, revision 6–9, rejection below 6.
+- Five two-round negotiation exercises with transparent illustrative contribution economics.
+- Market Pulse requests World Bank annual GDP, growth, inflation, imports and exports and Frankfurter blended FX; observation dates shown, failed requests never replaced by invented values. Policy watch is dated, not a live news feed.
+- Territory studio with 100 identified/uncontacted candidates, hub-level geography, owner workloads, capacity, ARR targets and CSV exports.
+- Deterministic research analyst performs evidence lookup and recalculates the existing model. No LLM API or external model; uncertainty and abstention explicit.
+- Validation lab stores user-entered feedback locally, with consent acknowledgment and export. No real interviews or independent usability tests are claimed.
+- Run `node test-v4.cjs` and `python reconcile_v4.py` (requires openpyxl). Cached workbook summary comparison verifies seven base metrics, not independent financial validation. The original simulation and evidence limitations remain.
+
 ## Version 3.0 — Go Global
 
 - Editorial semi-dark visual system with route-specific accents, cinematic destination cards, animated globe orbit and responsive mission-card grid.

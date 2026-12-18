@@ -10,16 +10,45 @@
 <script defer src="assumptions.js"></script>
 <script defer src="allocator.js"></script>
 <script defer src="view.js"></script>
+<script defer src="review-data.js"></script>
+<script defer src="review-model.js"></script>
+<script defer src="review-ui.js"></script>
 </head>
 <body>
-<a href="#controls" class="skip">Skip to controls</a>
-<header><div class="shell mast"><a href="https://market-entry-command-center.vercel.app/">Market Entry <span>/</span> Command Center</a><a href="Travel_Marketing_Budget.xlsx" download>Excel workbook <span aria-hidden="true">↗</span></a></div></header>
+<a href="#review" class="skip">Skip to budget review</a>
+<header><div class="shell mast"><a href="https://market-entry-command-center.vercel.app/">Market Entry <span>/</span> Command Center</a><a href="Travel_Marketing_Budget.xlsx" download>Download Excel workbook</a></div></header>
 <main>
+<section class="review" id="review">
+  <div class="shell">
+    <div class="review-top"><p class="eyebrow">Travel Media Budget Lab</p><a href="case-study.html">Read the case study</a></div>
+    <div class="review-intro"><div><p class="review-day">DAY 15 / 30 <span>SIMULATED CAMPAIGN</span></p><h1>Where should the <em>next $500</em> go?</h1></div><p>Halfway through a hotel campaign, $17,500 is already committed. Decide what to do with the final $500 across the UK, Dubai, and Singapore.</p></div>
+    <div class="review-timeline" aria-hidden="true"><span>Day 1 · Plan</span><strong>Day 15 · Review</strong><span>Day 30 · Close</span></div>
+    <div class="review-panel">
+      <div class="review-toolbar"><h2>What changed?</h2><div class="review-buttons" id="review-cases" role="group" aria-label="Review scenarios"></div></div>
+      <p id="review-signal"></p>
+      <label id="review-cohort" hidden><input type="checkbox" id="pool-cohorts"> Include recent clicks in the UK conversion rate</label>
+      <div class="review-options" id="review-options" role="group" aria-label="Predict the decision">
+        <button type="button" data-choice="uk" aria-pressed="false"><strong>Fund UK Search</strong><small>Keep the planned channel</small></button>
+        <button type="button" data-choice="dubai" aria-pressed="false"><strong>Move to Dubai Display</strong><small>Switch the destination and channel</small></button>
+        <button type="button" data-choice="hold" aria-pressed="false"><strong>Hold cash</strong><small>Keep $500 available</small></button>
+      </div>
+      <div class="review-actions"><button id="reveal-review" class="primary" type="button">Reveal recommendation</button><a href="#journal">Inspect the ledger ↓</a></div>
+      <div id="review-result" role="status" hidden></div>
+      <div id="review-track" aria-hidden="true" hidden><div class="review-token">$500</div></div>
+    </div>
+    <div class="review-metrics" id="review-metrics" aria-label="Day 15 budget and outcomes"></div>
+  </div>
+</section>
+<section class="shell section" id="journal">
+  <div class="section-heading"><div><p class="eyebrow">Day 15 ledger</p><h2>Separate spend from forecast</h2></div><p>Confirmed bookings, pending bookings and projected new bookings are tracked separately. All pending bookings reserve capacity. The forecast assumes 65% will confirm.</p></div>
+  <div class="board table-wrap"><table><caption>Simulated campaign records and projected allocation by destination and channel</caption><thead><tr><th>Destination</th><th>Channel</th><th>Locked spend</th><th>Confirmed</th><th>Pending</th><th>Capacity left</th><th>Future spend</th><th>Forecast new bookings</th></tr></thead><tbody id="review-ledger"></tbody></table></div>
+  <details class="board bands"><summary>Stress-test the Day 15 decision</summary><p>Change UK Search CPC or conversion relative to the active scenario. Select a cell to apply the assumption and replay your prediction.</p><div class="table-wrap"><table class="heat"><caption>Decision and projected 30-day contribution</caption><thead id="review-grid-head"></thead><tbody id="review-grid"></tbody></table></div><p id="review-threshold"></p></details>
+</section>
 <section class="hero">
   <div class="shell hero-layout">
     <div class="hero-copy">
       <p class="eyebrow">Travel media budget</p>
-      <h1>Where does the<br>next <em>$500</em> go?</h1>
+      <h2 class="opening-title">The opening<br><em>budget plan</em></h2>
       <p>Allocate a 30-day search and display budget across the UK, Dubai, and Singapore. Raise UK search CPC to see which destination earns the next block of spend.</p>
       <a class="primary" href="#controls">Test a budget decision <span aria-hidden="true">↓</span></a>
       <p class="sim-note">Simulated media economics in USD</p>

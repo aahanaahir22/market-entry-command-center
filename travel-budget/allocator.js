@@ -51,6 +51,7 @@
     const feasibleFloors = floors.Search + floors.Display <= totalUnits &&
       channels.every(channel => floors[channel] <= Math.min(caps[channel], inventoryByChannel[channel]));
     const optimized = new Map();
+    const mandatory = new Map();
     if (feasibleFloors) {
       const reserve = { ...floors };
       const headroom = { ...caps };
@@ -58,13 +59,14 @@
       for (const band of ranked) {
         const bought = Math.min(band.available, reserve[band.channel]);
         optimized.set(band, bought);
+        mandatory.set(band,bought);
         reserve[band.channel] -= bought;
         headroom[band.channel] -= bought;
         remaining -= bought;
       }
       for (const band of ranked) {
         const floorUnits = optimized.get(band);
-        const bought = Math.min(remaining, headroom[band.channel], band.available - floorUnits);
+        const bought = band.score > 0 ? Math.min(remaining, headroom[band.channel], band.available - floorUnits) : 0;
         optimized.set(band, floorUnits + bought);
         headroom[band.channel] -= bought;
         remaining -= bought;
@@ -92,14 +94,14 @@
       return bought;
     }
 
-    function summarize(allocation) {
+    function summarize(allocation, minimum = new Map()) {
       const rows = bands.map(band => {
         const count = allocation.get(band) ?? 0;
         const spend = count * step;
         const clicks = band.clicks * count;
         const bookings = band.bookings * count;
         const beforeMedia = bookings * band.value;
-        return { ...band, count, spend, clicks, bookings, beforeMedia, contribution: beforeMedia - spend };
+        return { ...band, count, spend, clicks, bookings, beforeMedia, contribution: beforeMedia - spend, floorBlocks: minimum.get(band) ?? 0 };
       });
       const spend = sum(rows, "spend");
       const bookings = sum(rows, "bookings");
@@ -107,10 +109,10 @@
       const unspent = budget - spend;
       const floorMet = channels.every(channel => split[channel] >= floors[channel] * step);
       return { rows, spend, bookings, split, unspent, floorMet, contribution: sum(rows, "contribution"),
-        beforeMedia: sum(rows, "beforeMedia"), cpa: bookings ? spend / bookings : null };
+        beforeMedia: sum(rows, "beforeMedia"), mandatoryLoss: rows.reduce((loss,band)=>loss+Math.min(0,band.score)*band.floorBlocks,0), cpa: bookings ? spend / bookings : null };
     }
     return { feasibleFloors, budget, step, equal: summarize(benchmark("equal")),
-      searchHeavy: summarize(benchmark("heavy")), optimized: summarize(optimized) };
+      searchHeavy: summarize(benchmark("heavy")), optimized: summarize(optimized, mandatory) };
   }
 
   function unitsFromCapacity(remaining, perBlock) {

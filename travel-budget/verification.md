@@ -17,3 +17,19 @@ All money columns below are in USD. These are simulated campaign outcomes.
 All 3 plans and both 25-point grids matched across 7 feasible edited cases. Infeasible floors were flagged. Opening inputs were restored on the verification copy.
 
 For the opening limits and 100% conversion multiplier, an independent enumeration of the allocation problem found the first $500 leaves UK Search immediately above 1.1233× its opening CPC. The +15% workbook edit shows that block moving to Dubai Display.
+
+## Day 15 review
+
+The saved workbook was imported into the Artifact Tool spreadsheet engine. The script edited scenario, budget, CPC, conversion, FX, channel floor, and capacity inputs and recalculated. The original opening, CPC shock, capacity, and both opening sensitivity grids were checked against the JavaScript allocator. The Day 15 checks covered future budget conservation, locked-limit conflicts, floor losses, capacity, contribution, and the center and off-center values of the 3×3 grids. Microsoft Excel desktop requires a separate check.
+
+| Day 15 case | Decision | Future spend | Reserve | Projected 30-day contribution |
+| --- | --- | ---: | ---: | ---: |
+| CPC jump | Dubai Display | $500 | $0 | $37,068 |
+| Late bookings, mature cohort | UK Search | $500 | $0 | $37,217 |
+| Late bookings, pooled cohort | Dubai Display | $500 | $0 | $37,068 |
+| Capacity cut | Dubai Display | $500 | $0 | $37,068 |
+| Hold cash | Reserve | $0 | $500 | $36,337 |
+| Edited budget and conversion | Funded mix | $1,500 | $0 | $38,242 |
+| Mandatory loss case | Channel floor requires UK Search | $500 | $0 | $36,037 |
+
+A budget cut to $17,000 flags the $17,500 locked ledger as infeasible. The separate exact enumeration also checked an expensive scenario where floors incur a loss and the discretionary balance stays in reserve.

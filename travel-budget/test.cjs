@@ -63,7 +63,7 @@ function exact(input, shocks) {
   let optimum=-Infinity;
   for(const [key,value] of states) {
     const [search,display]=key.split(",").map(Number);
-    if(search>=minimum.Search&&display>=minimum.Display&&search+display===budget) optimum=Math.max(optimum,value);
+    if(search>=minimum.Search&&display>=minimum.Display&&search+display<=budget) optimum=Math.max(optimum,value);
   }
   near(rec.contribution,optimum);
 }
@@ -74,3 +74,29 @@ const crossover=(base.optimized.rows[1].score+a.increment)/(base.optimized.rows[
 assert.equal(pairSpend(simulate(a,{cpc:crossover-.00001}).optimized,0),6500);
 assert.equal(pairSpend(simulate(a,{cpc:crossover+.00001}).optimized,0),6000);
 console.log("All plan reconciliations, 25 sensitivity optima, capacity stress, and CPC crossover passed.");
+
+const {review}=require("./review-model");
+const {cases}=require("./review-data");
+for(const [key,expected] of Object.entries({cpc:"dubai",lag:"uk",capacity:"dubai",hold:"hold"})) {
+  const result=review(a,cases[key]);
+  const plan=result.allocation.optimized;
+  assert.equal(result.recommendation,expected);
+  assert.equal(result.locked,17500);
+  assert.equal(result.confirmed,335);
+  assert.equal(result.pending,79);
+  near(result.pendingExpected,51.35);
+  near(result.locked+plan.spend+plan.unspent,a.budget);
+  near(result.lockedContribution+plan.contribution,result.projectedContribution);
+  assert.equal(plan.spend,key==="hold"?0:500);
+  if(key==="capacity") assert.equal(result.uk.eligible,false);
+}
+assert.equal(review(a,{...cases.lag,usePooled:true}).recommendation,"dubai");
+assert.equal(review({...a,budget:17000},cases.cpc).feasible,false);
+assert.equal(review(a,{...cases.capacity,capacity:156}).feasible,false);
+assert.equal(review(a,{...cases.cpc,cpc:1.1232}).recommendation,"uk");
+assert.equal(review(a,{...cases.cpc,cpc:1.1234}).recommendation,"dubai");
+const expensive={...a,pairs:a.pairs.map(pair=>({...pair,cpc:pair.cpc*6}))};
+exact(expensive,{});
+assert.ok(simulate(expensive).optimized.mandatoryLoss<0);
+assert.ok(simulate(expensive).optimized.unspent>0);
+console.log("Day 15 decisions, maturity, binding capacity, reserve, locked conflicts, and mandatory loss passed.");

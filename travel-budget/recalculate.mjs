@@ -61,3 +61,54 @@ for(const [address,value] of Object.entries(defaults)) inputs.getRange(address).
 book.recalculate();
 near(decision.getRange("G13").values[0][0],allocator.simulate(assumptions).optimized.contribution);
 console.log("\nAll 3 plans and both 25-point grids matched across 7 feasible edited cases. Infeasible floors were flagged. Opening inputs were restored on the verification copy.");
+
+const { default: reviewModel } = await import("./review-model.js");
+const { default: reviewData } = await import("./review-data.js");
+const reviewCases=[
+  ["CPC jump","cpc",{}],
+  ["Late bookings (mature)","lag",{}],
+  ["Late bookings (pooled)","lag",{C69:"Pooled"}],
+  ["Capacity cut","capacity",{}],
+  ["Hold cash","hold",{}],
+  ["Edited budget and conversion","cpc",{C5:19000,C66:.85}],
+  ["Locked spend conflict","cpc",{C5:17000}],
+  ["Required spend at a loss","hold",{C14:12500}]
+];
+const daySettings={C5:assumptions.budget,C14:assumptions.limits.Search.floor,C65:null,C66:null,C67:null,C68:null,C69:"Mature"};
+const labelFor={uk:"Fund UK Search",dubai:"Move to Dubai Display",hold:"Hold cash",other:"Fund another destination"};
+const cell=(sheet,address)=>sheet.getRange(address).values[0][0];
+console.log("\n| Day 15 case | Decision | Future spend | Reserve | Projected contribution |");
+console.log("| --- | --- | ---: | ---: | ---: |");
+for(const [label,key,edits] of reviewCases) {
+  const scenario=reviewData.cases[key];
+  const values={...daySettings,C64:scenario.label,...edits};
+  for(const [address,value] of Object.entries(values)) inputs.getRange(address).values=[[value]];
+  book.recalculate();
+  const input=structuredClone(assumptions);
+  input.budget=values.C5;
+  input.limits.Search.floor=values.C14;
+  const opts={...scenario,cvr:values.C66??scenario.cvr,usePooled:values.C69==="Pooled"};
+  const result=reviewModel.review(input,opts);
+  if(!result.feasible){
+    assert.equal(cell(decision,"C38"),"Review locked limits");
+    assert.equal(cell(decision,"C45"),"Resolve constraint");
+    continue;
+  }
+  const rec=result.allocation.optimized;
+  assert.equal(cell(decision,"C45"),rec.spend>input.increment?"See funded mix":labelFor[result.recommendation]);
+  near(cell(decision,"C42"),rec.spend);
+  near(cell(decision,"C43"),rec.unspent);
+  near(cell(decision,"F43"),result.projectedContribution);
+  near(cell(decision,"C54"),rec.mandatoryLoss);
+  checks.getRange("C29:C35").values.flat().forEach(value=>near(value,0));
+  const contribution=sensitivity.getRange("D455:F457").values;
+  const reserves=sensitivity.getRange("D461:F463").values;
+  const axis=[.9,1,1.1];
+  for(let i=0;i<3;i++) for(let j=0;j<3;j++){
+    const x=reviewModel.review(input,{...opts,cpc:opts.cpc*axis[i],cvr:opts.cvr*axis[j]});
+    near(contribution[i][j],x.projectedContribution);
+    near(reserves[i][j],x.allocation.optimized.unspent);
+  }
+  console.log(`| ${label} | ${cell(decision,"C45")} | ${rec.spend} | ${rec.unspent} | ${result.projectedContribution.toFixed(0)} |`);
+}
+console.log("\nDay 15 Excel and JavaScript matched across edited scenarios and both 3×3 grids.");

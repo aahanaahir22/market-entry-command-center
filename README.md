@@ -10,11 +10,11 @@ An international market-entry study built around a proposed FreeZone B2B procure
 
 ## Travel Media Budget Lab
 
-[Open the interactive budget case](https://market-entry-budget-lab.vercel.app/) · [Download the editable Excel workbook](travel-budget/Travel_Marketing_Budget.xlsx) · [Read the case study](travel-budget/README.md)
+[Open the interactive budget case](https://market-entry-budget-lab.vercel.app/) · [Download the editable Excel workbook](travel-budget/Travel_Marketing_Budget.xlsx) · [Read the case study](https://market-entry-budget-lab.vercel.app/case-study.html) · [Verification evidence](travel-budget/verification.md)
 
 A 30-day simulated Search and Display budget across the UK, Dubai, and Singapore. Compare equal split, search-heavy, and the recommended plan. Open the Excel workbook on Decision and change `Inputs!C8` from 100% to 115% to see the first $500 switch from UK Search to Dubai Display. All three opening plans deploy the same $18,000.
 
-The travel case uses public 2024 tourism indicators for context and illustrative media assumptions. In the B2B model, CAC is modeled sales payroll plus marketing divided by new customer wins.
+The Day 15 review lets you predict where the final $500 should go, then compare your choice against CPC, confirmation lag, capacity, and cash reserve decisions. The travel case uses public 2024 tourism indicators for context and illustrative media assumptions. In the B2B model, CAC is modeled sales payroll plus marketing divided by new customer wins.
 
 ## Version 6.0 — Field Notes / International Strategy Atlas
 

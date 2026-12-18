@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Compare and stress-test a 30-day search and display budget across three travel destinations.">
+<meta name="theme-color" content="#122638">
+<title>Travel Media Budget | Market Entry Command Center</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="assumptions.js"></script>
+<script defer src="allocator.js"></script>
+<script defer src="view.js"></script>
+</head>
+<body>
+<a href="#controls" class="skip">Skip to controls</a>
+<header><div class="shell mast"><a href="https://market-entry-command-center.vercel.app/">Market Entry <span>/</span> Command Center</a><a href="Travel_Marketing_Budget.xlsx" download>Excel workbook <span aria-hidden="true">↗</span></a></div></header>
+<main>
+<section class="hero">
+  <div class="shell hero-layout">
+    <div class="hero-copy">
+      <p class="eyebrow">Travel media budget</p>
+      <h1>Where does the<br>next <em>$500</em> go?</h1>
+      <p>Allocate a 30-day search and display budget across the UK, Dubai, and Singapore. Raise UK search CPC to see which destination earns the next block of spend.</p>
+      <a class="primary" href="#controls">Test a budget decision <span aria-hidden="true">↓</span></a>
+      <p class="sim-note">Simulated media economics in USD</p>
+    </div>
+    <div class="hero-result" aria-labelledby="result-title">
+      <div class="hero-card-top"><span>Recommended allocation</span><span id="funded-badge"></span></div>
+      <h2 id="result-title">Calculating the opening plan</h2>
+      <p id="result-note" aria-live="polite"></p>
+      <div class="hero-metrics">
+        <div><span>Contribution</span><strong id="headline-contribution">—</strong></div>
+        <div><span>Confirmed bookings</span><strong id="headline-bookings">—</strong></div>
+        <div><span>Media CPA</span><strong id="headline-cpa">—</strong></div>
+      </div>
+      <div id="hero-mix" class="hero-mix" aria-label="Search and display shares"><i></i><i></i></div>
+      <div class="mix-labels"><span id="mix-search"></span><span id="mix-display"></span></div>
+    </div>
+  </div>
+</section>
+<section class="shell section" id="controls">
+  <div class="section-heading"><div><p class="eyebrow">Budget controls</p><h2>Change the assumptions</h2></div><p>Compare the new plan with the opening allocation. Each block buys the available inventory with the highest expected contribution after channel floors are funded.</p></div>
+  <div class="presets" role="group" aria-label="Scenarios">
+    <button data-case="base" type="button" aria-pressed="true">Opening plan</button>
+    <button data-case="cpc" type="button" aria-pressed="false">UK CPC +15%</button>
+    <button data-case="downside" type="button" aria-pressed="false">Higher costs, fewer bookings</button>
+    <button data-case="capacity" type="button" aria-pressed="false">UK capacity cut</button>
+  </div>
+  <form id="budget-controls" class="controls">
+    <label for="budget">Total budget <output id="budget-label"></output><input type="range" id="budget" min="10000" max="30000" step="500" value="18000"></label>
+    <label for="cpc">UK Search CPC <output id="cpc-label"></output><input type="range" id="cpc" min="60" max="180" step="1" value="100"></label>
+    <label for="cvr">UK Search booking CVR <output id="cvr-label"></output><input type="range" id="cvr" min="60" max="140" step="1" value="100"></label>
+    <label for="capacity">UK Search booking cap <output id="capacity-label"></output><input type="range" id="capacity" min="20" max="300" step="10" value="220"></label>
+  </form>
+  <div class="decision-note"><strong id="move-title"></strong><p id="move-note"></p></div>
+  <div class="board-grid">
+    <div class="board"><h3>Spend by market</h3><div id="market-bars"></div><p class="legend"><i></i> Search <i></i> Display</p></div>
+    <div class="board"><h3>Plan comparison</h3><div class="table-wrap"><table><thead><tr><th>Plan</th><th>Spend</th><th>Bookings</th><th>CPA</th><th>Contribution</th></tr></thead><tbody id="plan-rows"></tbody></table></div><p id="plan-note"></p></div>
+  </div>
+  <details class="board bands"><summary>See channel constraints and spend bands</summary><p id="channel-limits"></p><div class="table-wrap"><table><thead><tr><th>Destination</th><th>Channel</th><th>Band</th><th>CPC</th><th>Eligible blocks</th><th>Funded blocks</th><th>Value / block</th></tr></thead><tbody id="band-rows"></tbody></table></div></details>
+</section>
+<section class="shell section" aria-labelledby="stress-heading">
+  <div class="section-heading"><div><p class="eyebrow">Sensitivity</p><h2 id="stress-heading">Find the tipping point</h2></div><p>Each cell reruns the allocation. Select a contribution value to apply its CPC and booking-rate assumptions.</p></div>
+  <div class="stress-grid">
+    <div class="board table-wrap"><table class="heat"><caption>Contribution after media (USD)</caption><thead id="heat-head"></thead><tbody id="heat-grid"></tbody></table></div>
+    <div class="board stress-note"><h3>UK Search thresholds</h3><dl><dt>Band 1 break-even CPC</dt><dd id="break-even"></dd><dt>Band 2 versus Dubai Display</dt><dd id="crossover"></dd><dt>Downside contribution</dt><dd id="downside"></dd></dl><p>The named band crossover compares marginal value before changes in available inventory or channel limits. The full plan applies all constraints.</p></div>
+  </div>
+</section>
+<section class="shell section" aria-labelledby="sources-heading">
+  <div class="section-heading"><div><p class="eyebrow">Market context</p><h2 id="sources-heading">Compare the definitions</h2></div><p>The published 2024 tourism indicators describe different populations. The allocator uses the simulated campaign economics above.</p></div>
+  <div id="source-cards" class="source-grid"></div>
+</section>
+</main>
+<footer><div class="shell mast"><a href="https://market-entry-command-center.vercel.app/">Original B2B market-entry study</a><a href="https://github.com/aahanaahir22/market-entry-command-center/tree/main/travel-budget">Method and source code ↗</a></div></footer>
+</body>
+</html>

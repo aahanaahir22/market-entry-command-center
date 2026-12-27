@@ -1,0 +1,45 @@
+name: Expansion Room release QA
+on:
+  push:
+    paths:
+      - 'decision-*.js'
+      - 'decision.css'
+      - 'index.html'
+      - 'reports/**'
+      - 'qa/**'
+      - 'vercel.json'
+      - '.github/workflows/expansion-release-qa.yml'
+  pull_request:
+    paths:
+      - 'decision-*.js'
+      - 'decision.css'
+      - 'index.html'
+      - 'reports/**'
+      - 'qa/**'
+      - 'vercel.json'
+      - '.github/workflows/expansion-release-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts --no-audit --no-fund --prefix qa
+      - run: cd qa && npx playwright install --with-deps ${{ matrix.engine }}
+      - run: cd qa && npm test -- --project=${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-${{ matrix.engine }}
+          path: |
+            qa/qa-results.json
+            qa/test-results/

@@ -109,3 +109,11 @@ The separate `release-assets.zip` attachment in the repository contains the down
 - Original research, account planning, sales playbooks, cases, reports and historical workbooks: [Strategy Studio](https://market-entry-command-center.vercel.app/studio.html#home).
 - [Model contract and limitations](docs/model-v7.md).
 - Regression: `node test-v7.cjs`. No external packages needed.
+
+### V7 validation release
+
+- [Editable V7 Excel model](reports/Market_Entry_V7_Editable_Model.xlsx): 7 formula-driven sheets, model cases and all seven stress events, 36 monthly periods; change the yellow inputs and read Decision and Checks. Scenario factor edits are workbook-specific when changed from the website's defined cases.
+- [Reconciliation evidence](reports/v7-reconciliation.json): 19,665 numerical comparisons against the JavaScript engine across 15 configurations.
+- [Research refresh](docs/research-refresh-v7.md): 27 December 2026; primary statistics, definitions, commercial benchmarks and explicit limitations.
+- [Independent reviewer protocol](docs/pilot-protocol-v7.md): recruitment pending, zero verified participants; use the [feedback form](reports/V7_Pilot_Feedback.md).
+- [Release QA suite](qa/release.spec.cjs): Chromium, Firefox and WebKit, 320–1440 px viewports, keyboard navigation, WCAG A/AA automated checks, downloads, optimization and input security. See GitHub Actions for actual run status. This is not a substitute for manual assistive-technology or real-device testing.

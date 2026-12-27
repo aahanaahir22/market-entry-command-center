@@ -1,0 +1,97 @@
+{
+  "scenarios": [
+    {
+      "scenario": "base UK",
+      "comparisons": 1311,
+      "maxDifference": 2.1827872842550278e-11,
+      "feasible": true
+    },
+    {
+      "scenario": "downside staged",
+      "comparisons": 1311,
+      "maxDifference": 5.820766091346741e-11,
+      "feasible": false
+    },
+    {
+      "scenario": "upside zero collection",
+      "comparisons": 1311,
+      "maxDifference": 2.9103830456733704e-11,
+      "feasible": true
+    },
+    {
+      "scenario": "slow mixed portfolio",
+      "comparisons": 1311,
+      "maxDifference": 2.9103830456733704e-11,
+      "feasible": true
+    },
+    {
+      "scenario": "capacity shock",
+      "comparisons": 1311,
+      "maxDifference": 1.4551915228366852e-11,
+      "feasible": false
+    },
+    {
+      "scenario": "zero-wins",
+      "comparisons": 1311,
+      "maxDifference": 0,
+      "feasible": false
+    },
+    {
+      "scenario": "defer",
+      "comparisons": 1311,
+      "maxDifference": 0,
+      "feasible": false
+    },
+    {
+      "scenario": "infeasible",
+      "comparisons": 1311,
+      "maxDifference": 5.820766091346741e-11,
+      "feasible": false
+    },
+    {
+      "scenario": "UK stress slow",
+      "comparisons": 1311,
+      "maxDifference": 2.1827872842550278e-11,
+      "feasible": true
+    },
+    {
+      "scenario": "UK stress cac",
+      "comparisons": 1311,
+      "maxDifference": 2.1827872842550278e-11,
+      "feasible": true
+    },
+    {
+      "scenario": "UK stress commission",
+      "comparisons": 1311,
+      "maxDifference": 2.1827872842550278e-11,
+      "feasible": true
+    },
+    {
+      "scenario": "UK stress conversion",
+      "comparisons": 1311,
+      "maxDifference": 7.275957614183426e-12,
+      "feasible": true
+    },
+    {
+      "scenario": "UK stress capacity",
+      "comparisons": 1311,
+      "maxDifference": 1.4551915228366852e-11,
+      "feasible": true
+    },
+    {
+      "scenario": "UK stress collection",
+      "comparisons": 1311,
+      "maxDifference": 1.3096723705530167e-10,
+      "feasible": true
+    },
+    {
+      "scenario": "UK stress fx",
+      "comparisons": 1311,
+      "maxDifference": 7.275957614183426e-12,
+      "feasible": true
+    }
+  ],
+  "comparisons": 19665,
+  "maxDifference": 1.3096723705530167e-10,
+  "blankAndZeroVerified": true
+}

@@ -1,0 +1,23 @@
+name: Expansion Model V7
+on:
+  push:
+    paths:
+      - 'decision-engine.js'
+      - 'test-v7.cjs'
+      - '.github/workflows/expansion-model-v7.yml'
+  pull_request:
+    paths:
+      - 'decision-engine.js'
+      - 'test-v7.cjs'
+      - '.github/workflows/expansion-model-v7.yml'
+permissions:
+  contents: read
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node test-v7.cjs

@@ -101,3 +101,11 @@ The separate `release-assets.zip` attachment in the repository contains the down
 ## Source lineage
 
 `data/evidence.json`, `data/accounts.json`, `data/competitors.json`, `data/cases.json`, `model.js`, `data/model-output.json`. Reference URLs, periods, quality and limitations travel with the evidence. The figures on the website and the saved forecast workbook use the same base assumptions.
+
+## Expansion Room — V7
+
+**[Open the no-login decision challenge](https://market-entry-command-center.vercel.app/)**. Choose a market, stress-test the investment and run a transparent, constrained 36-month portfolio model. The finite optimizer searches launch sequences, headcount, spend and sales motions; it explicitly reports no feasible candidates. Financial forecasts and assumptions export to CSV/JSON/decision memo. Results are expected-value illustrative scenarios, not actual customer sales.
+
+- Original research, account planning, sales playbooks, cases, reports and historical workbooks: [Strategy Studio](https://market-entry-command-center.vercel.app/studio.html#home).
+- [Model contract and limitations](docs/model-v7.md).
+- Regression: `node test-v7.cjs`. No external packages needed.

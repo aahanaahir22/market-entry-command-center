@@ -1,0 +1,10 @@
+market,indicator,value,unit,year,source,retrieved
+UK,population,69502000,people,2025,https://data.worldbank.org/country/united-kingdom,2026-12-29
+UK,gdp_per_capita,57679.196,current USD,2025,https://data.worldbank.org/country/united-kingdom,2026-12-29
+UK,internet,95.472,percent,2024,https://data.worldbank.org/country/united-kingdom,2026-12-29
+UAE,population,11513149,people,2025,https://data.worldbank.org/country/united-arab-emirates,2026-12-29
+UAE,gdp_per_capita,53364.928,current USD,2025,https://data.worldbank.org/country/united-arab-emirates,2026-12-29
+UAE,internet,100,percent,2024,https://data.worldbank.org/country/united-arab-emirates,2026-12-29
+SG,population,6111175,people,2025,https://data.worldbank.org/country/singapore,2026-12-29
+SG,gdp_per_capita,98813.979,current USD,2025,https://data.worldbank.org/country/singapore,2026-12-29
+SG,internet,94.378,percent,2024,https://data.worldbank.org/country/singapore,2026-12-29

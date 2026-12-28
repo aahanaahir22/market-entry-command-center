@@ -117,3 +117,7 @@ The separate `release-assets.zip` attachment in the repository contains the down
 - [Research refresh](docs/research-refresh-v7.md): 27 December 2026; primary statistics, definitions, commercial benchmarks and explicit limitations.
 - [Independent reviewer protocol](docs/pilot-protocol-v7.md): recruitment pending, zero verified participants; use the [feedback form](reports/V7_Pilot_Feedback.md).
 - [Release QA suite](qa/release.spec.cjs): Chromium, Firefox and WebKit, 320–1440 px viewports, keyboard navigation, WCAG A/AA automated checks, downloads, optimization and input security. See GitHub Actions for actual run status. This is not a substitute for manual assistive-technology or real-device testing.
+
+## Comparative market intelligence
+
+[Market intelligence lab](market-intelligence/index.html) applies adjustable, normalized weights to nine public World Bank observations (2025 population/GDP per capita, 2024 internet adoption) and the existing V7 financial engine. The ranking does not supersede launch gates. Includes a no-spend Google Ads practice planner and downloadable CSVs for native BI authoring. Public macro indicators are not TAM; modeled economics are not realized revenue. Run `node --test market-intelligence.test.cjs` to reproduce the checks. Tableau, Power BI and Looker Studio native authoring and publication remain unverified until done in those platforms.

@@ -19,3 +19,17 @@ jobs:
       - run: node --check experience.js
       - run: node test-v5.cjs
       - run: node travel-budget/test.cjs
+      - run: node --test market-intelligence.test.cjs
+  intelligence-browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python -m http.server 8767 --bind 127.0.0.1 >/tmp/intelligence-server.log 2>&1 &
+          python browser-intelligence.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: intelligence-screenshots
+          path: /tmp/intelligence-*.png

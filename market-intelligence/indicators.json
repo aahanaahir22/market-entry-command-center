@@ -1,0 +1,83 @@
+[
+  {
+    "market": "UK",
+    "indicator": "population",
+    "value": 69502000.0,
+    "unit": "people",
+    "year": 2025,
+    "source": "https://data.worldbank.org/country/united-kingdom",
+    "retrieved": "2026-12-29"
+  },
+  {
+    "market": "UK",
+    "indicator": "gdp_per_capita",
+    "value": 57679.196,
+    "unit": "current USD",
+    "year": 2025,
+    "source": "https://data.worldbank.org/country/united-kingdom",
+    "retrieved": "2026-12-29"
+  },
+  {
+    "market": "UK",
+    "indicator": "internet",
+    "value": 95.472,
+    "unit": "percent",
+    "year": 2024,
+    "source": "https://data.worldbank.org/country/united-kingdom",
+    "retrieved": "2026-12-29"
+  },
+  {
+    "market": "UAE",
+    "indicator": "population",
+    "value": 11513149.0,
+    "unit": "people",
+    "year": 2025,
+    "source": "https://data.worldbank.org/country/united-arab-emirates",
+    "retrieved": "2026-12-29"
+  },
+  {
+    "market": "UAE",
+    "indicator": "gdp_per_capita",
+    "value": 53364.928,
+    "unit": "current USD",
+    "year": 2025,
+    "source": "https://data.worldbank.org/country/united-arab-emirates",
+    "retrieved": "2026-12-29"
+  },
+  {
+    "market": "UAE",
+    "indicator": "internet",
+    "value": 100.0,
+    "unit": "percent",
+    "year": 2024,
+    "source": "https://data.worldbank.org/country/united-arab-emirates",
+    "retrieved": "2026-12-29"
+  },
+  {
+    "market": "SG",
+    "indicator": "population",
+    "value": 6111175.0,
+    "unit": "people",
+    "year": 2025,
+    "source": "https://data.worldbank.org/country/singapore",
+    "retrieved": "2026-12-29"
+  },
+  {
+    "market": "SG",
+    "indicator": "gdp_per_capita",
+    "value": 98813.979,
+    "unit": "current USD",
+    "year": 2025,
+    "source": "https://data.worldbank.org/country/singapore",
+    "retrieved": "2026-12-29"
+  },
+  {
+    "market": "SG",
+    "indicator": "internet",
+    "value": 94.378,
+    "unit": "percent",
+    "year": 2024,
+    "source": "https://data.worldbank.org/country/singapore",
+    "retrieved": "2026-12-29"
+  }
+]

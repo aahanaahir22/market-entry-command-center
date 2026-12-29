@@ -8,6 +8,17 @@
 
 An international market-entry study built around a proposed FreeZone B2B procurement SaaS offering. It compares UK, UAE and Singapore, connects public evidence to a 36-month commercial model and demonstrates the commercial decisions required before expansion.
 
+## Executive review
+
+| Skill demonstrated | Reviewable deliverable |
+|---|---|
+| Market selection and GTM strategy | [Interactive 36-month decision challenge](https://market-entry-command-center.vercel.app/) |
+| Financial modeling and Excel | [Editable V7 workbook](reports/Market_Entry_V7_Editable_Model.xlsx) — seven formula-driven sheets; [19,665 numerical checks across 15 configurations](reports/v7-reconciliation.json). |
+| Marketing budget allocation | [Travel Media Budget Lab](https://market-entry-budget-lab.vercel.app/) — simulated $18,000 Search/Display allocation and reinvestment decision. |
+| Evidence and assumptions | [Research refresh and data limitations](docs/research-refresh-v7.md) · [Model contract](docs/model-v7.md) |
+
+The forecasts and decisions are illustrative, not realized revenue or customer demand. No independently verified pilot participation is claimed.
+
 ## Travel Media Budget Lab
 
 [Open the interactive budget case](https://market-entry-budget-lab.vercel.app/) · [Download the editable Excel workbook](travel-budget/Travel_Marketing_Budget.xlsx) · [Read the case study](https://market-entry-budget-lab.vercel.app/case-study.html) · [Verification evidence](travel-budget/verification.md)
